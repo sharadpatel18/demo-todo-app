@@ -22,6 +22,12 @@ function toggleCheck(id) {
   renderTodos();
 }
 
+function deleteTodo(id) {
+  // BUG: filtered result is never assigned back to `todos`,
+  // and renderTodos() is never called — so the UI never updates.
+  const updatedTodos = todos.filter(t => t.id !== id);
+}
+
 function editTodo(id) {
   const todo = todos.find(t => t.id === id);
   const newText = prompt("Edit todo:", todo.text);
@@ -49,9 +55,14 @@ function renderTodos() {
     editBtn.textContent = "Edit";
     editBtn.onclick = () => editTodo(todo.id);
 
+    const deleteBtn = document.createElement("button");
+    deleteBtn.textContent = "Delete";
+    deleteBtn.onclick = () => deleteTodo(todo.id);
+
     li.appendChild(checkbox);
     li.appendChild(span);
     li.appendChild(editBtn);
+    li.appendChild(deleteBtn);
     todoList.appendChild(li);
   });
 }
